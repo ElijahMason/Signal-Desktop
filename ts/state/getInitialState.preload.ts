@@ -26,6 +26,7 @@ import { getEmptyState as installerEmptyState } from './ducks/installer.preload.
 import { getEmptyState as itemsEmptyState } from './ducks/items.preload.ts';
 import { getEmptyState as lightboxEmptyState } from './ducks/lightbox.preload.ts';
 import { getEmptyState as linkPreviewsEmptyState } from './ducks/linkPreviews.preload.ts';
+import { getEmptyState as lockScreenEmptyState } from './ducks/lockScreen.std.ts';
 import { getEmptyState as mediaGalleryEmptyState } from './ducks/mediaGallery.preload.ts';
 import { getEmptyState as megaphonesEmptyState } from './ducks/megaphones.preload.ts';
 import { getEmptyState as navEmptyState } from './ducks/nav.std.ts';
@@ -170,6 +171,7 @@ function getEmptyState(): StateType {
     items: itemsEmptyState(),
     lightbox: lightboxEmptyState(),
     linkPreviews: linkPreviewsEmptyState(),
+    lockScreen: lockScreenEmptyState(),
     mediaGallery: mediaGalleryEmptyState(),
     megaphones: megaphonesEmptyState(),
     nav: navEmptyState(),

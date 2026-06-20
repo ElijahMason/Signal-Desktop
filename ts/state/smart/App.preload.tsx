@@ -7,6 +7,7 @@ import OS from '../../util/os/osMain.node.ts';
 import { SmartCallManager } from './CallManager.preload.tsx';
 import { SmartGlobalModalContainer } from './GlobalModalContainer.preload.tsx';
 import { SmartLightbox } from './Lightbox.preload.tsx';
+import { SmartLockScreen } from './LockScreen.preload.tsx';
 import { SmartStoryViewer } from './StoryViewer.preload.tsx';
 import {
   getIsMainWindowMaximized,
@@ -48,6 +49,10 @@ function renderLightbox(): JSX.Element {
   return <SmartLightbox />;
 }
 
+function renderLockScreen(): JSX.Element | null {
+  return <SmartLockScreen />;
+}
+
 function renderStandaloneRegistration(): JSX.Element {
   return (
     <ErrorBoundary name="App/renderStandaloneRegistration">
@@ -87,6 +92,7 @@ export const SmartApp = memo(function SmartApp() {
         renderGlobalModalContainer={renderGlobalModalContainer}
         renderInstallScreen={renderInstallScreen}
         renderLightbox={renderLightbox}
+        renderLockScreen={renderLockScreen}
         renderStandaloneRegistration={renderStandaloneRegistration}
         hasSelectedStoryData={hasSelectedStoryData}
         renderStoryViewer={renderStoryViewer}

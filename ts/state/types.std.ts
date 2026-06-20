@@ -27,6 +27,7 @@ import type { actions as installer } from './ducks/installer.preload.ts';
 import type { actions as items } from './ducks/items.preload.ts';
 import type { actions as lightbox } from './ducks/lightbox.preload.ts';
 import type { actions as linkPreviews } from './ducks/linkPreviews.preload.ts';
+import type { actions as lockScreen } from './ducks/lockScreen.std.ts';
 import type { actions as mediaGallery } from './ducks/mediaGallery.preload.ts';
 import type { actions as megaphones } from './ducks/megaphones.preload.ts';
 import type { actions as nav } from './ducks/nav.std.ts';
@@ -65,6 +66,7 @@ export type ReduxActions = {
   items: typeof items;
   lightbox: typeof lightbox;
   linkPreviews: typeof linkPreviews;
+  lockScreen: typeof lockScreen;
   mediaGallery: typeof mediaGallery;
   megaphones: typeof megaphones;
   nav: typeof nav;

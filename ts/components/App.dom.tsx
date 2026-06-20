@@ -22,6 +22,7 @@ type PropsType = {
   renderStoryViewer: (closeView: () => unknown) => JSX.Element;
   renderInstallScreen: () => JSX.Element;
   renderLightbox: () => JSX.Element | null;
+  renderLockScreen: () => JSX.Element | null;
   theme: ThemeType;
   isMaximized: boolean;
   isFullScreen: boolean;
@@ -43,6 +44,7 @@ export function App({
   renderInbox,
   renderInstallScreen,
   renderLightbox,
+  renderLockScreen,
   renderStandaloneRegistration,
   renderStoryViewer,
   theme,
@@ -117,6 +119,7 @@ export function App({
       {renderLightbox()}
       {hasSelectedStoryData &&
         renderStoryViewer(() => viewStory({ closeViewer: true }))}
+      {renderLockScreen()}
     </div>
   );
 }

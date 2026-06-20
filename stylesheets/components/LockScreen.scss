@@ -1,0 +1,153 @@
+// Copyright 2026 Signal Messenger, LLC
+// SPDX-License-Identifier: AGPL-3.0-only
+
+@use '../mixins';
+@use '../variables';
+
+.LockScreen {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  // Above modals that portal to the body (max is 9001).
+  z-index: 9100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 24px;
+  padding-inline: 24px;
+
+  @include mixins.light-theme {
+    background-color: variables.$color-white;
+    color: variables.$color-gray-90;
+  }
+  @include mixins.dark-theme {
+    background-color: variables.$color-gray-95;
+    color: variables.$color-gray-05;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    inline-size: 100%;
+    max-inline-size: 320px;
+  }
+
+  &__logo {
+    margin-block-end: 24px;
+  }
+
+  &__title {
+    @include mixins.font-title-1;
+    margin-block: 0 8px;
+    margin-inline: 0;
+  }
+
+  &__subtitle {
+    @include mixins.font-body-1;
+    margin-block: 0 24px;
+    margin-inline: 0;
+    color: light-dark(variables.$color-gray-60, variables.$color-gray-25);
+  }
+
+  &__input {
+    @include mixins.font-body-1;
+    inline-size: 100%;
+    text-align: center;
+    letter-spacing: 6px;
+    padding-block: 12px;
+    padding-inline: 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    outline: none;
+    background-color: light-dark(
+      variables.$color-gray-05,
+      variables.$color-gray-90
+    );
+    color: light-dark(variables.$color-gray-90, variables.$color-gray-05);
+
+    &:focus {
+      border-color: variables.$color-ultramarine;
+    }
+
+    &::placeholder {
+      letter-spacing: normal;
+      color: variables.$color-gray-45;
+    }
+  }
+
+  &__error {
+    @include mixins.font-body-2;
+    margin-block-start: 12px;
+    color: variables.$color-accent-red;
+  }
+
+  &__button {
+    @include mixins.button-reset;
+    @include mixins.font-body-1-bold;
+
+    margin-block-start: 24px;
+    inline-size: 100%;
+    padding-block: 12px;
+    padding-inline: 16px;
+    border-radius: 8px;
+    background-color: variables.$color-ultramarine;
+    color: variables.$color-white;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &:focus {
+      @include mixins.keyboard-mode {
+        box-shadow: 0 0 0 2px variables.$color-ultramarine;
+      }
+    }
+  }
+}
+
+.AppLockSetupModal {
+  &__description {
+    @include mixins.font-body-1;
+    margin-block: 0 16px;
+    margin-inline: 0;
+    color: light-dark(variables.$color-gray-60, variables.$color-gray-25);
+  }
+
+  &__input {
+    @include mixins.font-body-1;
+    display: block;
+    inline-size: 100%;
+    margin-block-end: 12px;
+    padding-block: 10px;
+    padding-inline: 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    outline: none;
+    background-color: light-dark(
+      variables.$color-gray-05,
+      variables.$color-gray-90
+    );
+    color: light-dark(variables.$color-gray-90, variables.$color-gray-05);
+
+    &:focus {
+      border-color: variables.$color-ultramarine;
+    }
+
+    &::placeholder {
+      color: variables.$color-gray-45;
+    }
+  }
+
+  &__error {
+    @include mixins.font-body-2;
+    margin-block-start: 4px;
+    color: variables.$color-accent-red;
+  }
+}
