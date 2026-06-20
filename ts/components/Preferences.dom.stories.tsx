@@ -441,6 +441,8 @@ export default {
     hasCallRingtoneNotification: false,
     hasContentProtection: false,
     hasCountMutedConversations: false,
+    appLockEnabled: false,
+    appLockHasPin: false,
     hasFailedStorySends: false,
     hasHideMenuBar: false,
     hasIncomingCallNotifications: true,
@@ -569,6 +571,8 @@ export default {
     ),
     onContentProtectionChange: action('onContentProtectionChange'),
     onCountMutedConversationsChange: action('onCountMutedConversationsChange'),
+    onAppLockSetPin: action('onAppLockSetPin'),
+    onAppLockDisable: action('onAppLockDisable'),
     onEmojiSkinToneDefaultChange: action('onEmojiSkinToneDefaultChange'),
     onHasKeyTransparencyDisabledChanged: action(
       'onHasKeyTransparencyDisabledChanged'

@@ -87,6 +87,7 @@ export function initializeRedux(data: ReduxInitData): void {
       actionCreators.linkPreviews,
       store.dispatch
     ),
+    lockScreen: bindActionCreators(actionCreators.lockScreen, store.dispatch),
     mediaGallery: bindActionCreators(
       actionCreators.mediaGallery,
       store.dispatch

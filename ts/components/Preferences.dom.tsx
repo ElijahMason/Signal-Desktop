@@ -18,6 +18,7 @@ import type { RowType } from '@signalapp/sqlcipher';
 import type { BackupLevel } from '@signalapp/libsignal-client/zkgroup.js';
 import { ChatColorPicker } from './ChatColorPicker.dom.tsx';
 import { Checkbox } from './Checkbox.dom.tsx';
+import { AppLockSetupModal } from './AppLockSetupModal.dom.tsx';
 import { WidthBreakpoint } from './_util.std.ts';
 import { DisappearingTimeDialog } from './DisappearingTimeDialog.dom.tsx';
 import { PhoneNumberDiscoverability } from '../util/phoneNumberDiscoverability.std.ts';
@@ -142,6 +143,8 @@ export type PropsDataType = {
   hasCallRingtoneNotification: boolean;
   hasContentProtection: boolean | undefined;
   hasCountMutedConversations: boolean;
+  appLockEnabled: boolean;
+  appLockHasPin: boolean;
   hasHideMenuBar?: boolean;
   hasIncomingCallNotifications: boolean;
   hasKeyTransparencyDisabled: boolean;
@@ -323,6 +326,8 @@ type PropsFunctionType = {
   onCallRingtoneNotificationChange: CheckboxChangeHandlerType;
   onContentProtectionChange: CheckboxChangeHandlerType;
   onCountMutedConversationsChange: CheckboxChangeHandlerType;
+  onAppLockSetPin: (pin: string) => void;
+  onAppLockDisable: () => void;
   onEmojiSkinToneDefaultChange: (emojiSkinTone: Emoji.SkinTone) => void;
   onHasKeyTransparencyDisabledChanged: SelectChangeHandlerType<boolean>;
   onHasStoriesDisabledChanged: SelectChangeHandlerType<boolean>;
@@ -411,6 +416,10 @@ const DEFAULT_ZOOM_FACTORS = [
 
 export function Preferences({
   addCustomColor,
+  appLockEnabled,
+  appLockHasPin,
+  onAppLockSetPin,
+  onAppLockDisable,
   autoDownloadAttachment,
   availableCameras,
   availableLocales,
@@ -628,6 +637,19 @@ export function Preferences({
   const [languageSearchInput, setLanguageSearchInput] = useState('');
   const [confirmPnpNotDiscoverable, setConfirmPnpNoDiscoverable] =
     useState(false);
+  const [showAppLockSetup, setShowAppLockSetup] = useState(false);
+
+  const handleAppLockEnabledChange = useCallback(
+    (value: boolean) => {
+      if (value) {
+        // Enabling requires the user to set a PIN first.
+        setShowAppLockSetup(true);
+      } else {
+        onAppLockDisable();
+      }
+    },
+    [onAppLockDisable]
+  );
 
   const handleOpenEditChatFoldersPage = useCallback(
     (chatFolderId: ChatFolderId | null) => {
@@ -1845,6 +1867,43 @@ export function Preferences({
             />
           </SettingsRow>
         )}
+        <SettingsRow title={i18n('icu:Preferences__AppLock__label')}>
+          <Checkbox
+            checked={appLockEnabled}
+            description={i18n('icu:Preferences__AppLock__description')}
+            label={i18n('icu:Preferences__AppLock__label')}
+            moduleClassName="Preferences__checkbox"
+            name="appLock"
+            onChange={handleAppLockEnabledChange}
+          />
+          {appLockEnabled && appLockHasPin ? (
+            <FlowingControl>
+              <div className="Preferences__two-thirds-flow" />
+              <div
+                className={classNames(
+                  'Preferences__flow-button',
+                  'Preferences__one-third-flow',
+                  'Preferences__one-third-flow--align-right'
+                )}
+              >
+                <AxoButton.Root
+                  variant="secondary"
+                  size="lg"
+                  onClick={() => setShowAppLockSetup(true)}
+                >
+                  {i18n('icu:Preferences__AppLock__change-pin')}
+                </AxoButton.Root>
+              </div>
+            </FlowingControl>
+          ) : null}
+        </SettingsRow>
+        {showAppLockSetup ? (
+          <AppLockSetupModal
+            i18n={i18n}
+            onClose={() => setShowAppLockSetup(false)}
+            onSubmit={onAppLockSetPin}
+          />
+        ) : null}
         {confirmContentProtection ? (
           <AxoConfirmDialog.Root
             open={confirmContentProtection}

@@ -25,6 +25,7 @@ import { reducer as installer } from './ducks/installer.preload.ts';
 import { reducer as items } from './ducks/items.preload.ts';
 import { reducer as lightbox } from './ducks/lightbox.preload.ts';
 import { reducer as linkPreviews } from './ducks/linkPreviews.preload.ts';
+import { reducer as lockScreen } from './ducks/lockScreen.std.ts';
 import { reducer as mediaGallery } from './ducks/mediaGallery.preload.ts';
 import { reducer as megaphones } from './ducks/megaphones.preload.ts';
 import { reducer as nav } from './ducks/nav.std.ts';
@@ -64,6 +65,7 @@ export const reducer = combineReducers({
   items,
   lightbox,
   linkPreviews,
+  lockScreen,
   mediaGallery,
   megaphones,
   nav,

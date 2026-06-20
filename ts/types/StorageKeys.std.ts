@@ -258,6 +258,11 @@ export type StorageAccessType = {
   optimizeOnDeviceStorage: boolean;
   pinReminders: boolean | undefined;
   screenLockTimeoutMinutes: number | undefined;
+
+  // Local (device-only) app lock. `appLockPinHash` is a salted HMAC digest of
+  // the user's PIN - never the plaintext PIN.
+  appLockEnabled: boolean;
+  appLockPinHash: string | undefined;
   'auto-download-attachment-primary':
     | undefined
     | {
@@ -409,6 +414,8 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'allowSealedSenderFromAnyone',
   'pinReminders',
   'screenLockTimeoutMinutes',
+  'appLockEnabled',
+  'appLockPinHash',
   'sent-media-quality',
   'defaultWallpaperPreset',
   'defaultWallpaperPhotoPointer',

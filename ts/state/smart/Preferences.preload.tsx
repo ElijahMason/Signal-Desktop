@@ -106,6 +106,8 @@ import type { ThemeType } from '../../util/preload.preload.ts';
 import type { WidthBreakpoint } from '../../components/_util.std.ts';
 import { DialogType } from '../../types/Dialogs.std.ts';
 import { promptOSAuth } from '../../util/promptOSAuth.preload.ts';
+import { hashAppLockPin } from '../../util/appLock.node.ts';
+import { useLockScreenActions } from '../ducks/lockScreen.std.ts';
 import type { StateType } from '../reducer.preload.ts';
 import {
   pauseBackupMediaDownload,
@@ -232,6 +234,7 @@ export function SmartPreferences(): JSX.Element | null {
   const { internalAddDonationReceipt } = useDonationsActions();
   const { startPlaintextExport, startLocalBackupExport } = useBackupActions();
   const { addVisibleMegaphone } = useMegaphonesActions();
+  const { unlock: unlockApp } = useLockScreenActions();
 
   // Selectors
 
@@ -874,6 +877,21 @@ export function SmartPreferences(): JSX.Element | null {
     drop(itemStorage.put('sfuUrl', value));
   }, []);
 
+  // Local app lock (PIN)
+  const appLockEnabled = Boolean(items.appLockEnabled);
+  const appLockHasPin = Boolean(items.appLockPinHash);
+
+  const onAppLockSetPin = useCallback((pin: string) => {
+    drop(itemStorage.put('appLockPinHash', hashAppLockPin(pin)));
+    drop(itemStorage.put('appLockEnabled', true));
+  }, []);
+
+  const onAppLockDisable = useCallback(() => {
+    drop(itemStorage.put('appLockEnabled', false));
+    drop(itemStorage.remove('appLockPinHash'));
+    unlockApp();
+  }, [unlockApp]);
+
   if (currentLocation.tab !== NavTab.Settings) {
     return null;
   }
@@ -995,6 +1013,10 @@ export function SmartPreferences(): JSX.Element | null {
         onCallRingtoneNotificationChange={onCallRingtoneNotificationChange}
         onContentProtectionChange={onContentProtectionChange}
         onCountMutedConversationsChange={onCountMutedConversationsChange}
+        appLockEnabled={appLockEnabled}
+        appLockHasPin={appLockHasPin}
+        onAppLockSetPin={onAppLockSetPin}
+        onAppLockDisable={onAppLockDisable}
         onEmojiSkinToneDefaultChange={onEmojiSkinToneDefaultChange}
         onHasKeyTransparencyDisabledChanged={
           onHasKeyTransparencyDisabledChanged

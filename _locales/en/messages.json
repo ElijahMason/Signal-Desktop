@@ -10992,5 +10992,65 @@
   "icu:WhatsNew__8.16--0": {
     "messageformat": "We fixed a bug in the sticker creator that displayed the interface in the wrong language. Even though stickers are pictures (and therefore worth a thousand words) it's still important to get the words right too.",
     "description": "Release notes for 8.16"
+  },
+  "icu:LockScreen__title": {
+    "messageformat": "Signal is locked",
+    "description": "Heading shown on the screen lock overlay when the app is locked"
+  },
+  "icu:LockScreen__subtitle": {
+    "messageformat": "Enter your PIN to unlock Signal",
+    "description": "Instructional text shown on the screen lock overlay"
+  },
+  "icu:LockScreen__input__placeholder": {
+    "messageformat": "PIN",
+    "description": "Placeholder/label for the PIN input on the screen lock overlay"
+  },
+  "icu:LockScreen__error": {
+    "messageformat": "Incorrect PIN. Please try again.",
+    "description": "Error shown when an incorrect PIN is entered on the screen lock overlay"
+  },
+  "icu:LockScreen__unlock": {
+    "messageformat": "Unlock",
+    "description": "Label for the button that submits the PIN to unlock the app"
+  },
+  "icu:Preferences__AppLock__label": {
+    "messageformat": "Screen lock",
+    "description": "Label for the screen lock setting in Privacy preferences"
+  },
+  "icu:Preferences__AppLock__description": {
+    "messageformat": "Require a PIN to unlock Signal after 60 seconds of inactivity.",
+    "description": "Description for the screen lock setting in Privacy preferences"
+  },
+  "icu:Preferences__AppLock__change-pin": {
+    "messageformat": "Change PIN",
+    "description": "Label for the button that lets the user change their screen lock PIN"
+  },
+  "icu:AppLockSetupModal__title": {
+    "messageformat": "Set a PIN",
+    "description": "Title of the dialog used to set or change the screen lock PIN"
+  },
+  "icu:AppLockSetupModal__description": {
+    "messageformat": "Choose a PIN to lock Signal. You'll need it to unlock the app after it's been idle.",
+    "description": "Explanatory text in the screen lock PIN setup dialog"
+  },
+  "icu:AppLockSetupModal__pin-placeholder": {
+    "messageformat": "Enter PIN",
+    "description": "Placeholder for the PIN field in the screen lock PIN setup dialog"
+  },
+  "icu:AppLockSetupModal__confirm-placeholder": {
+    "messageformat": "Confirm PIN",
+    "description": "Placeholder for the confirm-PIN field in the screen lock PIN setup dialog"
+  },
+  "icu:AppLockSetupModal__error--too-short": {
+    "messageformat": "Your PIN must be at least {minLength, number} characters.",
+    "description": "Error shown when the chosen screen lock PIN is too short"
+  },
+  "icu:AppLockSetupModal__error--mismatch": {
+    "messageformat": "PINs don't match. Please try again.",
+    "description": "Error shown when the two entered screen lock PINs do not match"
+  },
+  "icu:AppLockSetupModal__save": {
+    "messageformat": "Save",
+    "description": "Label for the button that saves the screen lock PIN"
   }
 }
