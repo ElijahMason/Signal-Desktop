@@ -16,7 +16,7 @@ Non-obvious caveats for this environment:
 
 - **Node version / PATH shadowing.** The repo requires the Node version pinned
   in `.nvmrc` (currently 24.15.0), installed via nvm. A different Node
-  (`/exec-daemon/node`, v22) is earlier in `PATH` for *non-login*, *non-interactive*
+  (`/exec-daemon/node`, v22) is earlier in `PATH` for _non-login_, _non-interactive_
   shells and will shadow it. Interactive/login shells are fine because `~/.bashrc`
   prepends the nvm bin (and `~/.profile` sources `~/.bashrc`). When running
   commands non-interactively, use a login shell (`bash -lc '…'`) or prepend
